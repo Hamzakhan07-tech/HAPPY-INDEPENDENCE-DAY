@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>14 August — Ultimate Celebration with Hamza Full Celebration</title>
+  <meta name="description" content="A hyper-animated Pakistan Independence Day celebration — colorful fireworks, patakos, flag, army tribute, Quaid quotes and full josh JavaScript effects." />
+  <style>
+    :root{--green:#007a3d;--accent:#00c879;--bg:#04160d;--white:#ffffff;--gold:#d6b85a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:radial-gradient(900px 400px at 10% 8%, rgba(0,120,60,0.06), transparent), linear-gradient(180deg,var(--bg), #05271a);color:var(--white);overflow-x:hidden}
+
+    /* top hero */
+    header{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;position:relative}
+    .wrap{width:1200px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 480px;gap:2rem;align-items:center}
+
+    .left{padding:1rem}
+    .kicker{font-weight:800;letter-spacing:1px;color:var(--accent)}
+    h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin-top:0.6rem}
+    p.lead{margin-top:12px;color:rgba(255,255,255,0.9)}
+
+    .actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--green),var(--accent));box-shadow:0 18px 40px rgba(0,120,60,0.12);color:var(--white)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    /* flag + fireworks area */
+    .right{position:relative}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:18px;display:grid;place-items:center;overflow:visible;box-shadow:0 30px 90px rgba(0,0,0,0.6)}
+    .flagbox{width:420px;height:300px;border-radius:12px;background:linear-gradient(90deg,var(--green), #02905a);position:relative;overflow:hidden}
+    .crescent{position:absolute;left:12%;top:26%;width:40%;height:40%}
+
+    /* parallax layers */
+    .layer{position:absolute;inset:0;pointer-events:none}
+
+    /* fireworks canvas full-screen */
+    canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+    canvas#patako{position:fixed;inset:0;z-index:45;pointer-events:none}
+
+    /* confetti panel */
+    .confettiToggle{position:fixed;left:16px;bottom:18px;z-index:60}
+
+    /* marquee */
+    .marq{position:fixed;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0.06));text-align:center;font-weight:700}
+
+    /* interactive patako buttons */
+    .patakoControls{margin-top:14px;display:flex;gap:8px}
+    .patakoBtn{padding:8px 10px;border-radius:999px;border:0;background:#ffd54d;color:#222;font-weight:800;cursor:pointer}
+
+    /* sections */
+    section{padding:2.5rem 1rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1200px;margin:0 auto}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+
+    footer{padding:1.5rem;text-align:center;color:rgba(255,255,255,0.7)}
+
+    @media(max-width:980px){.wrap{grid-template-columns:1fr;gap:1.5rem}.cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <!-- Canvases for effects -->
+  <canvas id="fx"></canvas>
+  <canvas id="patako"></canvas>
+
+  <header>
+    <div class="wrap">
+      <div class="left">
+        <div class="kicker">14 AUGUST • PAKISTAN</div>
+        <h1>Ultimate With Hamza • Celebrate Azadi</h1>
+        <p class="lead">This is pure celebration — interactive firework launches, colorful patakos (firecrackers), confetti showers and a waving flag with cinematic motion. Click, tap or press keys to trigger more josh!</p>
+
+        <div class="actions">
+          <button class="btn" id="boomAll">Launch Grand Fireworks</button>
+          <button class="btn ghost" id="patakoMode">Toggle Patako Mode</button>
+          <button class="btn ghost" id="confettiBtn">Confetti Shower</button>
+        </div>
+
+        <div class="patakoControls" style="margin-top:10px">
+          <button class="patakoBtn" data-type="spark">Spark</button>
+          <button class="patakoBtn" data-type="burst">Burst</button>
+          <button class="patakoBtn" data-type="wide">Wide</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel">
+          <div class="flagbox" id="flagbox">
+            <svg class="crescent" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet">
+              <path d="M120 60a36 36 0 1 1-36-36 28 28 0 1 0 36 36z" fill="#fff"/>
+              <polygon points="150,40 156,52 170,54 158,62 162,76 150,68 138,76 142,62 130,54 144,52" fill="#fff"/>
+            </svg>
+            <!-- waving cloth overlay will be in CSS animation -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="cards">
+      <div class="card"><h3>Unity</h3><p>Celebrate together — family, friends, neighbours.</p></div>
+      <div class="card"><h3>Honour</h3><p>Remember the sacrifices of our defenders and Quaid's vision.</p></div>
+      <div class="card"><h3>Future</h3><p>Build, innovate and rise for the next generation.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Pakistan Zindabad! • Press <strong>Space</strong> to launch a surprise firework. Tap the yellow buttons to launch patakos.
+  </footer>
+
+  <div class="marq">Pakistan Zindabad • Azadi Mubarak • Unity, Faith, Discipline • 🇵🇰</div>
+
+  <script>
+    // ---- Setup canvases ----
+    const fx = document.getElementById('fx');
+    const pf = document.getElementById('patako');
+    const ctx = fx.getContext('2d');
+    const pc = pf.getContext('2d');
+
+    function resize(){fx.width=innerWidth;fx.height=innerHeight;pf.width=innerWidth;pf.height=innerHeight}
+    resize();window.addEventListener('resize', resize);
+
+    // ---- Utility ----
+    function rand(min,max){return Math.random()*(max-min)+min}
+    function rndInt(max){return Math.floor(Math.random()*max)}
+
+    // ---- Fireworks system (grand) ----
+    const sparks = [];
+    class Spark{constructor(x,y,dx,dy,color,size,life){this.x=x;this.y=y;this.dx=dx;this.dy=dy;this.color=color;this.size=size;this.life=life;this.age=0}
+      update(){this.x+=this.dx;this.y+=this.dy;this.dy+=0.06;this.dx*=0.995;this.dy*=0.995;this.age++;}
+      draw(g){g.beginPath();g.globalCompositeOperation='lighter';g.fillStyle=this.color;g.globalAlpha=Math.max(0,1 - this.age/this.life);g.arc(this.x,this.y,this.size,0,Math.PI*2);g.fill();g.globalCompositeOperation='source-over';}
+    }
+
+    function launchFirework(x,y,color,count){ // explode
+      for(let i=0;i<count;i++){const ang=Math.random()*Math.PI*2;const sp=rand(1.8,6.5);const dx=Math.cos(ang)*sp;const dy=Math.sin(ang)*sp;const hue=color+rand(-30,30);const col=`hsl(${hue},90%,60%)`;sparks.push(new Spark(x,y,dx,dy,col,rand(1.2,3.5),80+Math.floor(rand(40,120))))}
+    }
+
+    // periodic sparkle auto
+    setInterval(()=>{if(Math.random()<0.3){launchFirework(rand(100,innerWidth-100),rand(80,innerHeight/2),rand(110,160),40+Math.floor(rand(40,120)))}},700);
+
+    function fxLoop(){ctx.clearRect(0,0,fx.width,fx.height); // slight bg fade
+      ctx.fillStyle='rgba(0,12,6,0.08)';ctx.fillRect(0,0,fx.width,fx.height);
+      for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.update();s.draw(ctx); if(s.age>s.life) sparks.splice(i,1)}
+      requestAnimationFrame(fxLoop);
+    }
+    fxLoop();
+
+    // ---- Patako (firecracker) mini-explosions on top canvas ----
+    const patakos = [];
+    class Patako{constructor(x,y,type){this.x=x;this.y=y;this.type=type;this.particles=[];this.life=100;this.age=0;this.init()}
+      init(){const n = this.type==='spark'?12:(this.type==='burst'?36:60);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2;const sp=rand(1.5,6);const vx=Math.cos(a)*sp;const vy=Math.sin(a)*sp;const col=['#ffd54d','#ff7043','#00e676','#00bcd4','#ff4081'][rndInt(5)];this.particles.push({x:this.x,y:this.y,vx,vy,col,size:rand(1.2,3.6)})}}
+      update(){this.age++;for(const p of this.particles){p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.vx*=0.995; p.vy*=0.995; p.size*=0.997} }
+      draw(g){for(const p of this.particles){g.beginPath();g.globalAlpha=Math.max(0,1 - this.age/this.life);g.fillStyle=p.col;g.arc(p.x,p.y,p.size,0,Math.PI*2);g.fill()} }
+    }
+
+    function patakoLoop(){pc.clearRect(0,0,pf.width,pf.height);
+      for(let i=patakos.length-1;i>=0;i--){const p=patakos[i];p.update();p.draw(pc); if(p.age>p.life) patakos.splice(i,1)}
+      requestAnimationFrame(patakoLoop);
+    }
+    patakoLoop();
+
+    // ---- Confetti (DOM-light) ----
+    function confettiShower(){const colors=['#00c879','#007a3d','#ffd54d','#ffffff','#00e676'];for(let i=0;i<120;i++){const el=document.createElement('div');el.style.position='fixed';el.style.left=Math.random()*100+'%';el.style.top='-10px';el.style.width='10px';el.style.height='16px';el.style.background=colors[rndInt(colors.length)];el.style.opacity='0.95';el.style.borderRadius='2px';el.style.transform='rotate('+rand(-40,40)+'deg)';el.style.zIndex=80;document.body.appendChild(el);const dur=3000+Math.random()*2000;el.animate([{transform:'translateY(0px)'},{transform:'translateY('+(innerHeight+200)+'px)'}],{duration:dur,iterations:1,easing:'cubic-bezier(.2,.9,.28,1)'});setTimeout(()=>el.remove(),dur)} }
+
+    // ---- Controls ----
+    document.getElementById('boomAll').addEventListener('click', ()=>{
+      // big display: layered fireworks
+      for(let i=0;i<9;i++){setTimeout(()=>launchFirework(rand(160,innerWidth-160),rand(120,innerHeight/2),rand(110,160),80+Math.floor(rand(120,220))), i*160)}
+      confettiShower();
+    });
+
+    let patakoMode=false;
+    document.getElementById('patakoMode').addEventListener('click', ()=>{patakoMode=!patakoMode;document.getElementById('patakoMode').textContent=patakoMode? 'Patako: ON' : 'Toggle Patako Mode'});
+
+    document.querySelectorAll('.patakoBtn').forEach(btn=>btn.addEventListener('click', ()=>{const t=btn.dataset.type;patakos.push(new Patako(rand(120,innerWidth-120),rand(120,innerHeight-240),t));}));
+
+    // click/tap launches
+    window.addEventListener('pointerdown',(e)=>{
+      const x=e.clientX, y=e.clientY;
+      if(patakoMode){patakos.push(new Patako(x,y, ['spark','burst','wide'][rndInt(3)]));}else{launchFirework(x,y, rand(100,170), 40+Math.floor(rand(40,140)))}
+    });
+
+    // keyboard quick launch - Space for random big firework
+    window.addEventListener('keydown',(e)=>{if(e.code==='Space'){e.preventDefault();launchFirework(rand(200,innerWidth-200),rand(120,innerHeight/2),rand(100,160),100+Math.floor(rand(120,260)));confettiShower()} });
+
+    // touch: two-finger tap toggles patako mode
+    let touchCount=0;window.addEventListener('touchstart',(e)=>{touchCount=e.touches.length; if(touchCount===2){patakoMode=!patakoMode;document.getElementById('patakoMode').textContent=patakoMode? 'Patako: ON' : 'Toggle Patako Mode'}});
+
+    // confetti button
+    document.getElementById('confettiBtn').addEventListener('click', confettiShower);
+
+    // small auto firecracker show every few seconds
+    setInterval(()=>{if(Math.random()<0.6){patakos.push(new Patako(rand(100,innerWidth-100),rand(100,innerHeight-300), ['spark','burst','wide'][rndInt(3)]))}}, 1800);
+
+    // small polish: flagbox subtle 3D tilt based on mouse
+    const flagbox = document.getElementById('flagbox');
+    window.addEventListener('mousemove',(e)=>{const cx=innerWidth/2;const cy=innerHeight/2;const dx=(e.clientX-cx)/cx;const dy=(e.clientY-cy)/cy;flagbox.style.transform=`rotateY(${dx*6}deg) rotateX(${dy*-4}deg) translateZ(10px)`})
+
+    // Accessibility: respects reduced motion
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('boomAll').style.display='none';}
+
+    // small tip: let user programmatically set anthem: window.setAnthem(url)
+    window.setAnthem = function(url){const a = document.createElement('audio'); a.src=url; a.loop=true; a.autoplay=false; a.id='anthem_user'; document.body.appendChild(a); alert('Anthem added. Click Play on your browser controls to start.');}
+
+  </script>
+</body>
+</html>
